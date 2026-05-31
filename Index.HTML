@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบบันทึกการตรวจสอบวัสดุ-อุปกรณ์รถEmergency ERรพ.แหลมสิงห์</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary-orange: #ff9233; 
+            --orange-hover: #ff7c0d;
+            --bg-pastel-yellow: #fffdf0; /* Light Pastel Yellow Background */
+            --card-bg: #ffffff;
+            --text-dark: #433d3c; /* Comfortable dark brown-grey text */
+            --label-color: #7d6e5d; 
+            --border-color: #f7e7c4;
+            --accent-soft-orange: #fff3e0;
+        }
+        
+        body {
+            font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-pastel-yellow);
+            background-image: radial-gradient(#fceeac 12%, transparent 12%);
+            background-size: 24px 24px;
+            margin: 0;
+            padding: 30px 15px;
+            color: var(--text-dark);
+        }
+        
+        .container {
+            max-width: 850px;
+            background: var(--card-bg);
+            margin: 0 auto;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(222, 192, 115, 0.25);
+            border: 4px solid #fceca6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Cute small floating illustrations elements using pure CSS & Emojis */
+        .container::before {
+            content: '✨ 💊 🚑 ✨';
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 18px;
+            letter-spacing: 2px;
+            opacity: 0.85;
+        }
+
+        .container::after {
+            content: '🐥 💊 ⭐';
+            position: absolute;
+            bottom: 15px;
+            left: 25px;
+            font-size: 18px;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+        
+        .header-section {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 3px dashed #fceeac;
+        }
+
+        h2 {
+            color: #d47a00;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        
+        .description {
+            color: #8c765c;
+            font-size: 15px;
+            font-weight: 500;
+            background: #fffcee;
+            padding: 12px 22px;
+            border-radius: 16px;
+            display: inline-block;
+            border: 2px solid #fceeac;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            background-color: #fff;
+            transition: all 0.25s ease;
+        }
+        
+        .form-group:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 146, 51, 0.12);
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #615241;
+            display: flex;
+            align-items: center;
+            line-height: 1.4;
+        }
+        
+        .index-num {
+            background: var(--primary-orange);
+            color: white;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-right: 10px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(255, 146, 51, 0.3);
+            flex-shrink: 0;
+        }
+        
+        input, select {
+            padding: 11px 14px;
+            border: 2px solid #ebd9b4;
+            border-radius: 12px;
+            font-size: 14px;
+            background-color: #fffdfa;
+            color: var(--text-dark);
+            outline: none;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus {
+            border-color: var(--primary-orange);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(255, 146, 51, 0.15);
+        }
+        
+        select {
+            cursor: pointer;
+        }
+
+        .select-status {
+            font-weight: 600;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 3px dashed #fceeac;
+        }
+        
+        button {
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 14px 60px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 18px rgba(255, 146, 51, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background-color: var(--orange-hover);
+            transform: scale(1.02);
+            box-shadow: 0 7px 22px rgba(255, 111, 0, 0.45);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        input[type="date"], input[type="time"] {
+            font-weight: 500;
+            color: #524436;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-section">
+        <h2>✨🐥 แบบบันทึกการตรวจสอบวัสดุ-อุปกรณ์รถEmergency ER รพ.แหลมสิงห์ 💛✨</h2>
+        <div class="description">⭐มาร่วมใจบันทึกข้อมูลอย่างถูกต้อง เพื่อความพร้อมในการดูแลผู้ป่วยกันนะคะ✨</div>
+    </div>
+    
+    <form action="https://docs.google.com/forms/d/e/1FAIpQLScc5fneMTr8OFmF68CSoM8fhNa7MH30SIEZYZE4VaiQzElAfw/formResponse" method="POST" target="_blank">
+        
+        <div class="form-grid">
+            <!-- 1 -->
+            <div class="form-group">
+                <label for="entry_749706552"><span class="index-num">1</span> 🕒 เวร</label>
+                <select id="entry_749706552" name="entry.749706552" required>
+                    <option value="เช้า">☀️ เช้า</option>
+                    <option value="บ่าย" selected>🌆 บ่าย</option>
+                    <option value="ดึก">🌙 ดึก</option>
+                </select>
+            </div>
+
+            <!-- 2 -->
+            <div class="form-group full-width">
+                <label for="entry_60983450"><span class="index-num">2</span> 👤ชื่อ-นามสกุล ผู้ตรวจสอบ👩‍⚕️</label>
+                <select id="entry_60983450" name="entry.60983450" required>
+                    <option value="สุมาวดี  แสงโชติ">สุมาวดี  แสงโชติ</option>
+                    <option value="สมหญิง  บำรุงศิลป์">สมหญิง  บำรุงศิลป์</option>
+                    <option value="สุขุมาลย์  บัวเผื่อน">สุขุมาลย์  บัวเผื่อน</option>
+                    <option value="กนกวรรณ  หงษาปัญญา">กนกวรรณ  หงษาปัญญา</option>
+                    <option value="สุกัญญา  ศรัทธาบุญ">สุกัญญา  ศรัทธาบุญ</option>
+                    <option value="ชไมพร  สีเผือก">ชไมพร  สีเผือก</option>
+                    <option value="ธนาพร  เอี่ยมสอาด" selected>ธนาพร  เอี่ยมสอาด</option>
+                    <option value="พรศักดิ์ ไชยศิริโชติ">พรศักดิ์ ไชยศิริโชติ</option>
+                </select>
+            </div>
+
+            <!-- 3 -->
+            <div class="form-group">
+                <label for="entry_1287286200"><span class="index-num">3</span> 📅 วันที่/เดือน/ปี</label>
+                <input type="date" id="entry_1287286200" name="entry.1287286200" value="2026-05-31" required>
+            </div>
+
+            <!-- 4 -->
+            <div class="form-group">
+                <label for="entry_1036567060"><span class="index-num">4</span> ⏰ เวลาที่ตรวจสอบ</label>
+                <input type="time" id="entry_1036567060" name="entry.1036567060" value="20:00" required>
+            </div>
+
+            <!-- 5 -->
+            <div class="form-group status-group">
+                <label for="entry_54177710"><span class="index-num">5</span> 📦 กล่องยา Emergency กล่องที่ 1</label>
+                <select id="entry_54177710" name="entry.54177710" class="select-status">
+                    <option value="ไม่พร้อมใช้" selected>❌ไม่พร้อมใช้</option>
+                    <option value="ป้ายคาดกล่องพร้อมใช้">✅ ป้ายคาดกล่องพร้อมใช้</option>
+                </select>
+            </div>
+
+            <!-- 6 -->
+            <div class="form-group status-group">
+                <label for="entry_1509414071"><span class="index-num">6</span> 📦 กล่องยา Emergency กล่องที่ 2</label>
+                <select id="entry_1509414071" name="entry.1509414071" class="select-status">
+                    <option value="ไม่พร้อมใช้">❌ ไม่พร้อมใช้</option>
+                    <option value="ป้ายคาดกล่องพร้อมใช้" selected>✅ ป้ายคาดกล่องพร้อมใช้</option>
+                </select>
+            </div>
+
+            <!-- 7 -->
+            <div class="form-group status-group">
+                <label for="entry_1768865791"><span class="index-num">7</span> 📦 กล่องยา Emergency กล่องที่ 3</label>
+                <select id="entry_1768865791" name="entry.1768865791" class="select-status">
+                    <option value="ไม่พร้อมใช้" selected>❌ ไม่พร้อมใช้</option>
+                    <option value="ป้ายคาดกล่องพร้อมใช้">✅ ป้ายคาดกล่องพร้อมใช้</option>
+                </select>
+            </div>
+
+            <!-- 8 -->
+            <div class="form-group status-group">
+                <label for="entry_999486348"><span class="index-num">8</span> 📦 กล่องยา Emergency กล่องที่ 4</label>
+                <select id="entry_999486348" name="entry.999486348" class="select-status">
+                    <option value="ไม่พร้อมใช้">❌ ไม่พร้อมใช้</option>
+                    <option value="ป้ายคาดกล่องพร้อมใช้" selected>✅ ป้ายคาดกล่องพร้อมใช้</option>
+                </select>
+            </div>
+
+            <!-- 9 -->
+            <div class="form-group status-group">
+                <label for="entry_1439336658"><span class="index-num">9</span> 🔦 Laryngoscope Handle + Blade + ถ่าน ชุดที่ 1</label>
+                <select id="entry_1439336658" name="entry.1439336658" class="select-status">
+                    <option value="ไม่พร้อมใช้" selected>❌ ไม่พร้อมใช้</option>
+                    <option value="งพร้อมใช้">✅ พร้อมใช้</option>
+                </select>
+            </div>
+
+            <!-- 10 -->
+            <div class="form-group status-group">
+                <label for="entry_1916452448"><span class="index-num">10</span> 🔦 Laryngoscope Handle + Blade + ถ่าน ชุดที่ 2</label>
+                <select id="entry_1916452448" name="entry.1916452448" class="select-status">
+                    <option value="ไม่พร้อมใช้">❌ ไม่พร้อมใช้</option>
+                    <option value="พร้อมใช้" selected>✅ พร้อมใช้</option>
+                </select>
+            </div>
+
+            <!-- 11 -->
+            <div class="form-group status-group">
+                <label for="entry_838373681"><span class="index-num">11</span> 🔦 Laryngoscope Handle + Blade + ถ่าน ชุดที่ 3</label>
+                <select id="entry_838373681" name="entry.838373681" class="select-status">
+                    <option value="ไม่พร้อมใช้" selected>❌ ไม่พร้อมใช้</option>
+                    <option value="พร้อมใช้">✅ พร้อมใช้</option>
+                </select>
+            </div>
+
+            <!-- 12 -->
+            <div class="form-group status-group">
+                <label for="entry_1866396237"><span class="index-num">12</span> 🔦 Laryngoscope Handle + Blade + ถ่าน ชุดที่ 4</label>
+                <select id="entry_1866396237" name="entry.1866396237" class="select-status">
+                    <option value="ไม่พร้อมใช้">❌ ไม่พร้อมใช้</option>
+                    <option value="พร้อมใช้" selected>✅ พร้อมใช้</option>
+                </select>
+            </div>
+
+            <!-- 13 -->
+            <div class="form-group num-group">
+                <label for="entry_418010192"><span class="index-num">13</span> 😷 Laryngeal Mask Airway (LMA)</label>
+                <select id="entry_418010192" name="entry.418010192" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="EXP.">EXP.</option>
+                </select>
+            </div>
+
+            <!-- 14 -->
+            <div class="form-group num-group">
+                <label for="entry_1057923374"><span class="index-num">14</span> 🛡️ Bacterial Filter</label>
+                <select id="entry_1057923374" name="entry.1057923374" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="EXP.">EXP.</option>
+                </select>
+            </div>
+
+            <!-- 15 -->
+            <div class="form-group num-group">
+                <label for="entry_1333462022"><span class="index-num">15</span> 👅 Oral Airway No.60</label>
+                <select id="entry_1333462022" name="entry.1333462022" class="select-num">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+
+            <!-- 16 -->
+            <div class="form-group num-group">
+                <label for="entry_2010147605"><span class="index-num">16</span> 👅 Oral Airway No.70</label>
+                <select id="entry_2010147605" name="entry.2010147605" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+
+            <!-- 17 -->
+            <div class="form-group num-group">
+                <label for="entry_23887484"><span class="index-num">17</span> 👅 Oral Airway No.80</label>
+                <select id="entry_23887484" name="entry.23887484" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                </select>
+            </div>
+
+            <!-- 18 -->
+            <div class="form-group num-group">
+                <label for="entry_1914728575"><span class="index-num">18</span> 👅 Oral Airway No.90</label>
+                <select id="entry_1914728575" name="entry.1914728575" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+
+            <!-- 19 -->
+            <div class="form-group num-group">
+                <label for="entry_1954018870"><span class="index-num">19</span> 🏷️ Set ผูก ETT</label>
+                <select id="entry_1954018870" name="entry.1954018870" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5" selected>5</option>
+                </select>
+            </div>
+
+            <!-- 20 -->
+            <div class="form-group num-group">
+                <label for="entry_1646741096"><span class="index-num">20</span> 🏷️ Endotracheal Tube No. 2.5</label>
+                <select id="entry_1646741096" name="entry.1646741096" class="select-num">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 21 -->
+            <div class="form-group num-group">
+                <label for="entry_1956367178"><span class="index-num">21</span> 🏷️ Endotracheal Tube No. 3</label>
+                <select id="entry_1956367178" name="entry.1956367178" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 22 -->
+            <div class="form-group num-group">
+                <label for="entry_566040011"><span class="index-num">22</span> 🏷️ Endotracheal Tube No. 3.5</label>
+                <select id="entry_566040011" name="entry.566040011" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 23 -->
+            <div class="form-group num-group">
+                <label for="entry_22941800"><span class="index-num">23</span> 🏷️ Endotracheal Tube No. 4</label>
+                <select id="entry_22941800" name="entry.22941800" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 24 -->
+            <div class="form-group num-group">
+                <label for="entry_361530887"><span class="index-num">24</span> 🏷️ Endotracheal Tube No. 4.5</label>
+                <select id="entry_361530887" name="entry.361530887" class="select-num">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 25 -->
+            <div class="form-group num-group">
+                <label for="entry_58616850"><span class="index-num">25</span> 🏷️ Endotracheal Tube No. 5</label>
+                <select id="entry_58616850" name="entry.58616850" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 26 -->
+            <div class="form-group num-group">
+                <label for="entry_1593884027"><span class="index-num">26</span> 🏷️ Endotracheal Tube No. 5.5</label>
+                <select id="entry_1593884027" name="entry.1593884027" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 27 -->
+            <div class="form-group num-group">
+                <label for="entry_1441589203"><span class="index-num">27</span> 🏷️ Endotracheal Tube No. 6</label>
+                <select id="entry_1441589203" name="entry.1441589203" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 28 -->
+            <div class="form-group num-group">
+                <label for="entry_330444968"><span class="index-num">28</span> 🏷️ Endotracheal Tube No. 6.5</label>
+                <select id="entry_330444968" name="entry.330444968" class="select-num">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 29 -->
+            <div class="form-group num-group">
+                <label for="entry_79421083"><span class="index-num">29</span> 🏷️ Endotracheal Tube No. 7</label>
+                <select id="entry_79421083" name="entry.79421083" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 30 -->
+            <div class="form-group num-group">
+                <label for="entry_1828909949"><span class="index-num">30</span> 🏷️ Endotracheal Tube No. 7.5</label>
+                <select id="entry_1828909949" name="entry.1828909949" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 31 -->
+            <div class="form-group num-group">
+                <label for="entry_661532918"><span class="index-num">31</span> 🏷️ Endotracheal Tube No. 8</label>
+                <select id="entry_661532918" name="entry.661532918" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 32 -->
+            <div class="form-group num-group">
+                <label for="entry_1404331436"><span class="index-num">32</span> 🏷️ Guide Wire</label>
+                <select id="entry_1404331436" name="entry.1404331436" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+
+            <!-- 33 -->
+            <div class="form-group num-group">
+                <label for="entry_1815119841"><span class="index-num">33</span> 🎈 Ambu bag ผู้ใหญ่</label>
+                <select id="entry_1815119841" name="entry.1815119841" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+
+            <!-- 34 -->
+            <div class="form-group num-group">
+                <label for="entry_1914623868"><span class="index-num">34</span> 🎈 Ambu bag เด็ก</label>
+                <select id="entry_1914623868" name="entry.1914623868" class="select-num">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="Exp.">Exp.</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="submit">🌻 ส่งข้อมูลตรวจเช็คอุปกรณ์ 🌻</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
